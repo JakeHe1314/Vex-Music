@@ -1,0 +1,51 @@
+{
+  "name": "vex-music-desktop",
+  "version": "1.0.0",
+  "description": "Vex 音乐 · 把歌钉在时间里的纸质音乐播放器（桌面端）",
+  "main": "main.cjs",
+  "author": "JakeHe1314",
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "sync-web": "node scripts/sync-web.mjs",
+    "start": "npm run sync-web && electron .",
+    "dist": "npm run sync-web && electron-builder --win portable --x64"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.jakehe1314.vexmusic",
+    "productName": "Vex Music",
+    "copyright": "Copyright © 2027 JakeHe1314",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.cjs",
+      "preload.cjs",
+      "web/**/*",
+      "build/icon.ico",
+      "build/icon.png",
+      "package.json"
+    ],
+    "asar": true,
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "artifactName": "Vex-Music-${version}-portable.${ext}"
+    },
+    "portable": {
+      "artifactName": "Vex-Music-${version}-portable.${ext}"
+    }
+  }
+}

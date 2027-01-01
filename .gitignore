@@ -1,0 +1,12 @@
+# 依赖和构建产物
+node_modules/
+desktop/node_modules/
+desktop/dist/
+desktop/web/index.html
+
+# 系统和编辑器
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.log
