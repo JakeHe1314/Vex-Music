@@ -1,8 +1,8 @@
 name: Deploy GitHub Pages
 
+# 首次使用：在仓库 Settings -> Pages 把 Build and deployment 的 Source 选成 GitHub Actions，
+# 然后到 Actions 里手动运行一次本工作流，之后就会发布到 https://jakehe1314.github.io/Vex-Music/
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
