@@ -6,9 +6,9 @@
 <p align="center">把歌钉在时间里 · 一张张可以翻听的纸质音乐卡片</p>
 
 <p align="center">
-  <a href="https://jakehe1314.github.io/Vex-Music/">在线体验</a>
-  ·
   <a href="https://github.com/JakeHe1314/Vex-Music/releases/latest">下载 Windows 桌面版</a>
+  ·
+  <a href="index.html">单文件网页版</a>
   ·
   <a href="#本地运行">本地运行</a>
   ·
@@ -89,6 +89,8 @@ python -m http.server 8080
 
 > 部分第三方解析接口对 `file://` 的跨域限制比较严，接口偶尔抽风时换成 `http://localhost` 会稳一些。
 
+> 仓库里也带了 `.github/workflows/pages.yml`。想在线打开的话，先在仓库 Settings → Pages 里把 Build and deployment 的 Source 选成 GitHub Actions，再手动运行一次这个工作流，之后就会发布到 `https://jakehe1314.github.io/Vex-Music/`。
+
 ## 桌面端
 
 Windows 免安装版可以直接去 [Releases](https://github.com/JakeHe1314/Vex-Music/releases/latest) 下载 `Vex-Music-1.0.0-portable.exe`，双击运行。它不需要安装，也没有服务器成本。
@@ -127,7 +129,7 @@ npm run dist    # 打包 Windows 便携 exe 到 desktop/dist/
 
 ```text
 Vex-Music/
-├─ index.html                 # 单文件网页版（也是 GitHub Pages 首页）
+├─ index.html                 # 单文件网页版，也可以直接作为静态站点首页
 ├─ assets/                    # README 用到的海报、截图和 Logo
 ├─ docs/
 │  ├─ ARCHITECTURE.md         # 实现思路和状态机说明
@@ -139,7 +141,7 @@ Vex-Music/
 │  └─ package.json
 ├─ .github/workflows/
 │  ├─ build-desktop.yml       # 免费构建 Windows 便携版并挂 Release
-│  └─ pages.yml               # 部署 GitHub Pages
+│  └─ pages.yml               # 可选：启用 GitHub Pages 后手动部署
 ├─ SECURITY.md                # 安全说明与漏洞反馈
 └─ README.md
 ```
